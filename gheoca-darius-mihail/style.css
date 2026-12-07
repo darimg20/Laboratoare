@@ -22,38 +22,9 @@
   background-color: aqua;
 }
 
-.l1 a {
-  background-color: violet;
-}
-
-.l2 a {
-  background-color: violet;
-}
-
-.l3 a {
-  background-color: violet;
-}
-
-.l4 a {
-  background-color: violet;
-}
-
-.l5 a {
-  background-color: violet;
-}
-
-.l6 a {
-  background-color: violet;
-}
-
-.l7 a {
-  background-color: violet;
-}
-
-.l8 a {
-  background-color: violet;
-}
-
-.l9 a {
+.l1 a, .l2 a, .l3 a,
+.l4 a, .l5 a, .l6 a,
+.l7 a, .l8 a, .l9 a,
+.l10a {
   background-color: violet;
 }
