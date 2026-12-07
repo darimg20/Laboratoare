@@ -114,7 +114,13 @@ filme[i][2] + "</td> <td><button type='button' onclick='pregatesteModificare("+ 
  document.getElementById("tabel").innerHTML = html;
 }
 
-incarcaDeLaServer();
+if (localStorage.getItem(CHEIE)) {
+    filme = JSON.parse(localStorage.getItem(CHEIE));
+    afiseaza();
+    document.getElementById("stare").innerHTML = "Date din Local Storage.";
+} else {
+    incarcaDeLaServer();
+}
 
 </script>
 </body>
