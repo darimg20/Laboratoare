@@ -1,0 +1,36 @@
+body {background-color: palegoldenrod; font-family: 'Courier New', Courier, monospace;}
+
+h1 {
+    color: purple
+}
+
+table {
+    background-color: aliceblue;
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+tr:nth-child(even) {
+    background-color: aquamarine;
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+}
+
+th, td {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+}
+
+.cap {
+    background-color: purple;
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+}
+
+button:hover {
+    background-color: red;
+}

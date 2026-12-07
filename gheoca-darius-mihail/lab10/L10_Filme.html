@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Laborator 10 – Filme</title>
+</head>
+<link rel="stylesheet"
+href="stil.css">
+<body>
+<h1>Filme</h1>
+<p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+<!-- Exercițiul 5: formularul de adăugare -->
+
+<form onsubmit="return adaugaFilm()">
+  <input id="titlu" placeholder="Titlu">
+  <input id="an" placeholder="An apariție">
+  <input id="platforma" placeholder="Platforma">
+  <button type="submit" id="btnSubmit">Adaugă</button>
+  <button type="button" id="btnAnuleaza" onclick="anuleazaModificare()" style="display: none;">Anulează</button>
+</form>
+
+<p>
+  <button type="button" onclick="incarcaDeLaServer()">Reîncarcă de pe server</button>
+  <span id="stare"></span>
+</p>
+
+<table id="tabel"></table>
+
+<script>
+let filme = [];
+const CHEIE = "filme";
+let indexEditare = -1;
+
+// Exercițiul 2: încărcarea fișierului MVs.txt și afișarea tabelului
+async function incarcaDeLaServer() {
+    try {
+      let raspuns = await fetch("MVs.txt");
+      if (!raspuns.ok) {
+      throw new Error("răspuns " + raspuns.status);
+      }
+      filme = JSON.parse(await raspuns.text());
+      afiseaza();
+      document.getElementById("stare").innerHTML = "Încărcat de pe server.";
+    } catch (e) {
+      document.getElementById("stare").innerHTML = "Fișierul nu a putut fi încărcat (" + e.message + ").";
+    }
+}
+
+function salveaza() {
+    localStorage.setItem(CHEIE, JSON.stringify(filme));
+}
+
+function validare(t, a, p) {
+  let anCheck = parseInt(a, 10);
+  if (!Boolean(t?.trim()) || !Boolean(p?.trim()) || !(1888 <= anCheck && anCheck <= new Date().getFullYear()))
+    return false;
+  return true;
+}
+
+function pregatesteModificare(i) {
+    indexEditare = i;
+    document.getElementById("titlu").value = filme[i][0];
+    document.getElementById("an").value = filme[i][1];
+    document.getElementById("platforma").value = filme[i][2];
+    document.getElementById("btnSubmit").textContent = "Salvează modificarea";
+    document.getElementById("btnAnuleaza").style.display = "inline-block";
+}
+
+function anuleazaModificare() {
+    indexEditare = -1;
+    document.getElementById("titlu").value = "";
+    document.getElementById("an").value = "";
+    document.getElementById("platforma").value = "";
+    document.getElementById("btnSubmit").textContent = "Adaugă";
+    document.getElementById("btnAnuleaza").style.display = "none";
+}
+
+function adaugaFilm() {
+    let titlu = document.getElementById("titlu").value;
+    let an = document.getElementById("an").value;
+    let platforma = document.getElementById("platforma").value;
+    if (validare(titlu, an, platforma)) {
+      if (indexEditare === -1) {
+        filme.push([titlu, an, platforma]);
+      } else {
+        filme[indexEditare] = [titlu, an, platforma];
+        anuleazaModificare();
+      }
+      salveaza();
+      afiseaza();
+    } else {
+      alert("Date invalide!");
+    }
+    return false;
+}
+
+function stergeFilm(i) {
+    if (indexEditare === i) {
+      anuleazaModificare();
+    }
+    filme.splice(i, 1);
+    salveaza();
+    afiseaza();
+}
+
+function afiseaza() {
+ let html = "<tr class='cap'><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th colspan=2>Operații</th></tr>";
+ for (let i = 0; i < filme.length; i++) {
+ html += "<tr><td>" + (i + 1) + "</td><td>" + filme[i][0] + "</td><td>" + filme[i][1] + "</td><td>" +
+filme[i][2] + "</td> <td><button type='button' onclick='pregatesteModificare("+ i +")'>Modifică</button></td> <td><button type='button' onclick='stergeFilm("+ i +")'>Șterge</button></td>" + 
+ "</tr>";
+ }
+ document.getElementById("tabel").innerHTML = html;
+}
+
+incarcaDeLaServer();
+
+</script>
+</body>
+</html>
